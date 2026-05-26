@@ -3,280 +3,61 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>TaskFlow — Gestión de Tareas</title>
-<meta name="description" content="TaskFlow: tu espacio de trabajo inteligente para gestión de tareas en equipo."/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><text y='24' x='6' font-size='22' font-family='sans-serif' font-weight='900' fill='white'>T</text></svg>"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#F0F2F8;--bg2:#FFFFFF;--sidebar:#0F1629;
-  --text:#0F1629;--muted:#6B7280;--muted2:#9CA3AF;
-  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
-  --accent:#2563EB;--accent2:#1D4ED8;--accent-bg:#EFF6FF;
-  --red:#DC2626;--red-bg:#FEF2F2;
-  --amber:#D97706;--amber-bg:#FFFBEB;
-  --green:#16A34A;--green-bg:#F0FDF4;
-  --purple:#7C3AED;--purple-bg:#F5F3FF;
-  --shadow2:0 8px 32px rgba(0,0,0,0.14);
-  --font:'Plus Jakarta Sans',sans-serif;--mono:'DM Mono',monospace;
-}
-body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
-
-/* LOGIN */
-#login-screen{display:flex;align-items:center;justify-content:center;height:100vh;background:linear-gradient(135deg,#0F1629 0%,#1e3a8a 60%,#1D4ED8 100%)}
-.login-card{background:#fff;border-radius:20px;padding:44px 48px;width:420px;box-shadow:0 24px 64px rgba(0,0,0,0.35);animation:cardIn .4s cubic-bezier(.22,1,.36,1)}
-@keyframes cardIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px}
-.login-logo-icon{width:38px;height:38px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px}
-.login-logo-name{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.5px}
-.login-h{font-size:24px;font-weight:800;color:var(--text);margin-bottom:6px;letter-spacing:-.4px}
-.login-sub{font-size:14px;color:var(--muted);margin-bottom:28px}
-.lf{margin-bottom:16px}
-.ll{display:block;font-size:11px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
-.li{width:100%;padding:10px 14px;border:1.5px solid var(--border2);border-radius:9px;font-family:var(--font);font-size:14px;color:var(--text);outline:none;transition:border-color .15s;background:#fff}
-.li:focus{border-color:var(--accent)}
-.login-btn{width:100%;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;margin-top:8px}
-.login-btn:hover{background:var(--accent2);transform:translateY(-1px)}
-.login-err{background:var(--red-bg);color:var(--red);border-radius:8px;padding:8px 12px;font-size:13px;margin-top:10px;display:none}
-.demo-users{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
-.demo-users-lbl{font-size:11px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-.demo-user-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;cursor:pointer;transition:background .12s;border:1px solid var(--border)}
-.demo-user-row:hover{background:var(--accent-bg);border-color:var(--accent)}
-.demo-user-row+.demo-user-row{margin-top:6px}
-.demo-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
-.demo-uname{font-size:13px;font-weight:600;color:var(--text)}
-.demo-uemail{font-size:11px;color:var(--muted);font-family:var(--mono)}
-
-/* APP */
-#app-screen{display:none;height:100vh}
-.app{display:flex;height:100vh}
-
-/* SIDEBAR */
-.sidebar{width:220px;min-width:220px;background:var(--sidebar);display:flex;flex-direction:column;overflow-y:auto}
-.s-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px}
-.s-logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;flex-shrink:0}
-.s-logo-name{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.4px}
-.s-nav{padding:12px 10px;flex:1}
-.s-section-lbl{font-size:9px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,0.25);padding:0 8px;margin:12px 0 6px}
-.s-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:all .15s;color:rgba(255,255,255,0.5);font-size:13px;font-weight:500;margin-bottom:2px}
-.s-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.85)}
-.s-item.active{background:var(--accent);color:#fff}
-.s-item svg{width:16px;height:16px;flex-shrink:0}
-.s-item-badge{margin-left:auto;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-size:10px;font-family:var(--mono);padding:1px 6px;border-radius:99px}
-.s-item.active .s-item-badge{background:rgba(255,255,255,0.25);color:#fff}
-.s-user{padding:14px 16px;border-top:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px}
-.s-user-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
-.s-user-info{flex:1;min-width:0}
-.s-user-name{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s-user-email{font-size:10px;color:rgba(255,255,255,0.35);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logout-btn{background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.3);padding:4px;border-radius:6px;transition:all .15s;flex-shrink:0}
-.logout-btn:hover{color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.08)}
-
-/* MAIN */
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
-.top-bar{padding:16px 28px;border-bottom:1px solid var(--border);background:#fff;display:flex;align-items:center;gap:14px;flex-shrink:0}
-.top-date{font-size:12px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:6px}
-.top-greeting{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.5px;flex:1}
-.quick-btn{display:flex;align-items:center;gap:7px;padding:9px 20px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;white-space:nowrap}
-.quick-btn:hover{background:var(--accent2);transform:translateY(-1px)}
-
-/* PAGE CONTENT */
-.content{flex:1;overflow-y:auto;padding:24px 28px}
-
-/* AI BANNER */
-.ai-banner{background:#fff;border-radius:14px;border:1px solid var(--border);padding:16px 20px;margin-bottom:20px;display:flex;align-items:flex-start;gap:14px}
-.ai-icon{width:38px;height:38px;background:linear-gradient(135deg,#7C3AED,#2563EB);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
-.ai-body{flex:1}
-.ai-lbl{font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600;margin-bottom:4px}
-.ai-msg{font-size:14px;color:var(--text);font-weight:500;margin-bottom:8px}
-.ai-streak{display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green);font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
-
-/* STATS */
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
-.stat-card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:18px 20px}
-.stat-val{font-size:28px;font-weight:800;letter-spacing:-.5px;font-family:var(--mono);margin-bottom:4px}
-.stat-lbl{font-size:11px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-.stat-bar{margin-top:10px;height:4px;background:var(--bg);border-radius:99px;overflow:hidden}
-.stat-bar-fill{height:100%;border-radius:99px;background:var(--accent);transition:width .6s ease}
-.stat-red{color:var(--red)}
-.stat-amber{color:var(--amber)}
-
-/* PANELS */
-.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.panel{background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden}
-.panel-hd{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.panel-title{font-size:14px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
-.panel-title svg{width:16px;height:16px;color:var(--muted)}
-.panel-tabs{display:flex;gap:4px}
-.ptab{padding:4px 12px;border:none;background:none;border-radius:6px;cursor:pointer;font-family:var(--font);font-size:12px;font-weight:600;color:var(--muted);transition:all .15s}
-.ptab.active{background:var(--accent-bg);color:var(--accent)}
-
-/* AGENDA */
-.agenda-empty{padding:32px 20px;text-align:center}
-.agenda-empty-icon{font-size:32px;margin-bottom:10px;opacity:.3}
-.agenda-empty-msg{font-size:14px;color:var(--muted);font-weight:500}
-.agenda-empty-sub{font-size:12px;color:var(--muted2);margin-top:4px}
-.agenda-item{padding:12px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s}
-.agenda-item:hover{background:var(--bg)}
-.agenda-item:last-child{border-bottom:none}
-.agenda-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
-.agenda-check:hover{border-color:var(--accent)}
-.agenda-check.done{background:var(--green);border-color:var(--green)}
-.agenda-check.done::after{content:'✓';color:#fff;font-size:10px;font-weight:700}
-.agenda-info{flex:1;min-width:0}
-.agenda-title{font-size:13px;font-weight:600;color:var(--text)}
-.agenda-title.done-txt{text-decoration:line-through;color:var(--muted)}
-.agenda-meta{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.agenda-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:99px;font-size:10px;font-weight:700;font-family:var(--mono)}
-.badge-red{background:var(--red-bg);color:var(--red)}
-.badge-amber{background:var(--amber-bg);color:var(--amber)}
-.badge-green{background:var(--green-bg);color:var(--green)}
-.agenda-members{display:flex;flex-shrink:0}
-.agenda-av{width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;margin-left:-6px}
-.agenda-av:first-child{margin-left:0}
-.link-tag{font-size:11px;color:var(--accent);font-family:var(--mono);text-decoration:none}
-.link-tag:hover{text-decoration:underline}
-
-/* MODAL */
-.overlay{position:fixed;inset:0;background:rgba(15,22,41,0.6);display:none;align-items:center;justify-content:center;z-index:500;padding:16px;backdrop-filter:blur(6px)}
-.overlay.show{display:flex}
-.modal{background:#fff;border-radius:18px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,0.25);animation:modalIn .25s cubic-bezier(.22,1,.36,1)}
-@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
-.modal-hd{padding:22px 26px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1}
-.modal-title{font-size:18px;font-weight:800;color:var(--text);letter-spacing:-.4px}
-.modal-close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;padding:4px;border-radius:7px;transition:all .15s;display:flex;align-items:center;justify-content:center;width:28px;height:28px;line-height:1}
-.modal-close:hover{background:var(--bg);color:var(--text)}
-.modal-body{padding:22px 26px}
-.fg{margin-bottom:18px}
-.flabel{display:block;font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:7px}
-.finput,.fselect,.ftextarea{width:100%;padding:10px 13px;background:var(--bg);border:1.5px solid var(--border2);border-radius:9px;color:var(--text);font-family:var(--font);font-size:14px;outline:none;transition:border-color .15s}
-.finput:focus,.fselect:focus,.ftextarea:focus{border-color:var(--accent);background:#fff}
-.ftextarea{resize:vertical;min-height:75px;line-height:1.6}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.prio-btn{padding:9px 14px;border:1.5px solid var(--border2);border-radius:9px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;background:#fff;display:flex;align-items:center;gap:6px;justify-content:center}
-.prio-btn.sel-urgente{border-color:var(--red);background:var(--red-bg);color:var(--red)}
-.prio-btn.sel-medio{border-color:var(--amber);background:var(--amber-bg);color:var(--amber)}
-.prio-btn.sel-bajo{border-color:var(--green);background:var(--green-bg);color:var(--green)}
-.prio-btn:not([class*="sel-"]):hover{background:var(--bg)}
-.members-container{border:1.5px solid var(--border2);border-radius:9px;overflow:hidden;background:var(--bg)}
-.members-search{padding:8px 12px;border-bottom:1px solid var(--border);background:#fff;display:flex;align-items:center;gap:6px}
-.members-search input{border:none;outline:none;font-family:var(--font);font-size:13px;background:#fff;color:var(--text);flex:1}
-.members-list{max-height:160px;overflow-y:auto}
-.member-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;transition:background .12s;border-bottom:.5px solid var(--border)}
-.member-opt:last-child{border-bottom:none}
-.member-opt:hover{background:#fff}
-.member-opt.selected{background:var(--accent-bg)}
-.member-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
-.member-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
-.member-role{font-size:10px;color:var(--muted);font-family:var(--mono)}
-.member-check{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
-.member-opt.selected .member-check{background:var(--accent);border-color:var(--accent)}
-.member-opt.selected .member-check::after{content:'✓';color:#fff;font-size:9px;font-weight:700}
-.selected-members{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sel-member-chip{display:flex;align-items:center;gap:5px;padding:4px 10px 4px 6px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;cursor:pointer;transition:opacity .15s}
-.sel-member-chip:hover{opacity:.8}
-.sel-member-chip .chip-av{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
-.repeat-row{display:flex;gap:6px;flex-wrap:wrap}
-.rep-btn{padding:5px 11px;border:1.5px solid var(--border2);border-radius:7px;font-family:var(--mono);font-size:11px;cursor:pointer;transition:all .15s;background:#fff;color:var(--muted)}
-.rep-btn.sel{border-color:var(--purple);background:var(--purple-bg);color:var(--purple)}
-.modal-ft{padding:14px 26px 22px;display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--border)}
-.btn-cancel{padding:9px 20px;background:none;border:1.5px solid var(--border2);border-radius:9px;color:var(--muted);font-family:var(--font);font-size:13px;cursor:pointer;transition:all .15s}
-.btn-cancel:hover{background:var(--bg);color:var(--text)}
-.btn-del{padding:9px 20px;background:none;border:1.5px solid var(--red);border-radius:9px;color:var(--red);font-family:var(--font);font-size:13px;cursor:pointer;transition:all .15s}
-.btn-del:hover{background:var(--red-bg)}
-.btn-save{padding:9px 24px;background:var(--accent);color:#fff;border:none;border-radius:9px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:7px}
-.btn-save:hover{background:var(--accent2);transform:translateY(-1px)}
-
-/* TOAST */
-.toast{position:fixed;bottom:22px;right:22px;background:var(--sidebar);color:#fff;padding:11px 20px;border-radius:11px;font-size:12px;font-family:var(--mono);box-shadow:var(--shadow2);z-index:999;opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none}
-.toast.show{opacity:1;transform:translateY(0)}
-
-/* TAREAS */
-.tasks-toolbar{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border);background:#fff;flex-shrink:0;flex-wrap:wrap}
-.tasks-search{flex:1;min-width:160px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:7px 12px}
-.tasks-search input{border:none;background:none;outline:none;font-family:var(--font);font-size:13px;color:var(--text);width:100%}
-.filter-btn{padding:7px 14px;border:1px solid var(--border2);border-radius:9px;background:#fff;cursor:pointer;font-family:var(--font);font-size:12px;font-weight:600;color:var(--muted);transition:all .15s;white-space:nowrap}
-.filter-btn.active{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
-.filter-btn:hover:not(.active){background:var(--bg)}
-.tasks-body{overflow-y:auto;flex:1}
-.task-group-hd{padding:10px 20px;background:var(--bg);font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.task-item{padding:14px 20px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s}
-.task-item:hover{background:var(--bg)}
-.task-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:1px}
-.task-check:hover{border-color:var(--accent)}
-.task-check.done{background:var(--green);border-color:var(--green)}
-.task-check.done::after{content:'✓';color:#fff;font-size:11px;font-weight:700}
-.task-body{flex:1;min-width:0}
-.task-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px}
-.task-title.done{text-decoration:line-through;color:var(--muted)}
-.task-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.task-date{font-size:11px;color:var(--muted);font-family:var(--mono);display:flex;align-items:center;gap:4px}
-.task-members{display:flex;margin-left:auto}
-
-/* CALENDARIO */
-.cal-nav-bar{padding:14px 20px;border-bottom:1px solid var(--border);background:#fff;display:flex;align-items:center;gap:10px;flex-shrink:0}
-.cal-nav-btn{background:none;border:1px solid var(--border2);border-radius:7px;padding:6px 11px;cursor:pointer;font-size:14px;color:var(--text);transition:all .15s}
-.cal-nav-btn:hover{background:var(--bg)}
-.cal-month-lbl{font-size:16px;font-weight:800;color:var(--text);letter-spacing:-.4px}
-.cal-wrap{flex:1;overflow-y:auto;display:flex;flex-direction:column}
-.month-hd{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--border);background:#fff;flex-shrink:0}
-.month-hd-cell{padding:10px;font-size:10px;font-family:var(--mono);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:center}
-.month-body{display:grid;grid-template-columns:repeat(7,1fr)}
-.m-cell{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:8px;min-height:90px;cursor:pointer;transition:background .12s;overflow:hidden;background:#fff}
-.m-cell:nth-child(7n){border-right:none}
-.m-cell:hover{background:var(--bg)}
-.m-cell.other-month{background:var(--bg)}
-.m-cell.other-month .m-day-num{color:var(--muted2)}
-.m-cell.today{background:var(--accent-bg)}
-.m-day-num{font-size:12px;font-weight:700;font-family:var(--mono);color:var(--text);width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;margin-bottom:4px}
-.m-cell.today .m-day-num{background:var(--accent);color:#fff}
-.m-ev{font-size:10px;padding:2px 6px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;margin-bottom:2px}
-
-/* CONFIG */
-.config-section{margin-bottom:28px}
-.config-section-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
-.config-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
-.config-row:last-child{border-bottom:none}
-.config-lbl{font-size:14px;font-weight:500;color:var(--text)}
-.config-sub{font-size:12px;color:var(--muted);margin-top:2px}
-.sw{width:38px;height:20px;background:rgba(0,0,0,0.12);border-radius:99px;position:relative;transition:background .2s;flex-shrink:0;cursor:pointer;user-select:none}
-.sw.on{background:var(--accent)}
-.sw::after{content:'';position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
-.sw.on::after{transform:translateX(18px)}
-
-/* EMPTY STATE */
-.empty-state{padding:48px 20px;text-align:center}
-.empty-state-icon{font-size:40px;margin-bottom:12px;opacity:.25}
-.empty-state-msg{font-size:14px;font-weight:600;color:var(--muted)}
-.empty-state-sub{font-size:12px;color:var(--muted2);margin-top:6px}
-
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
-</style>
+<title>CronosApp</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-grid"></div>
+  <div class="login-brand">
+    <div class="login-brand-icon">C</div>
+    <span class="login-brand-name">CronosApp</span>
+  </div>
   <div class="login-card">
-    <div class="login-logo">
-      <div class="login-logo-icon">T</div>
-      <span class="login-logo-name">TaskFlow</span>
-    </div>
+    <div class="login-tagline">Gestión de tareas</div>
     <div class="login-h">Bienvenido de vuelta</div>
     <div class="login-sub">Ingresa a tu espacio de trabajo</div>
     <div class="lf">
       <label class="ll">Correo electrónico</label>
-      <input class="li" id="login-email" type="email" placeholder="tu@email.com" autocomplete="email"/>
+      <div class="li-wrap">
+        <span class="li-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <polyline points="2,4 12,13 22,4"/>
+          </svg>
+        </span>
+        <input class="li" id="login-email" type="email" placeholder="tu@email.com" autocomplete="email"/>
+      </div>
     </div>
     <div class="lf">
       <label class="ll">Contraseña</label>
-      <input class="li" id="login-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <div class="li-wrap">
+        <span class="li-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+        </span>
+        <input class="li" id="login-pass" type="password" placeholder="••••••••"/>
+        <button class="li-eye" onclick="togglePass()" id="eye-btn">
+          <svg id="eye-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
     </div>
-    <button class="login-btn" onclick="doLogin()">Iniciar sesión</button>
+    <button class="login-btn" onclick="doLogin()">
+      Iniciar sesión
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </button>
     <div class="login-err" id="login-err">Correo o contraseña incorrectos</div>
     <div class="demo-users">
       <div class="demo-users-lbl">Usuarios demo — haz clic para ingresar</div>
@@ -285,75 +66,104 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh
   </div>
 </div>
 
-<!-- APP -->
+<!-- APP SHELL -->
 <div id="app-screen">
-<div class="app">
-  <aside class="sidebar">
-    <div class="s-logo">
-      <div class="s-logo-icon">T</div>
-      <span class="s-logo-name">TaskFlow</span>
-    </div>
-    <nav class="s-nav">
-      <div class="s-section-lbl">Principal</div>
-      <div class="s-item active" id="nav-inicio" onclick="showPage('inicio')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Inicio
+  <div class="app">
+    <aside class="sidebar">
+      <div class="s-logo">
+        <div class="s-logo-icon">C</div>
+        <span class="s-logo-name">CronosApp</span>
       </div>
-      <div class="s-item" id="nav-calendario" onclick="showPage('calendario')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        Calendario
-      </div>
-      <div class="s-item" id="nav-tareas" onclick="showPage('tareas')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-        Mis Tareas
-        <span class="s-item-badge" id="badge-tareas">0</span>
-      </div>
-      <div class="s-item" id="nav-crear" onclick="openModal()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-        Crear Tarea
-      </div>
-      <div class="s-section-lbl" style="margin-top:16px">Sistema</div>
-      <div class="s-item" id="nav-config" onclick="showPage('config')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M22 12h-2M2 12h2"/></svg>
-        Configuración
-      </div>
-    </nav>
-    <div class="s-user">
-      <div class="s-user-av" id="sidebar-av"></div>
-      <div class="s-user-info">
-        <div class="s-user-name" id="sidebar-name"></div>
-        <div class="s-user-email" id="sidebar-email"></div>
-      </div>
-      <button class="logout-btn" onclick="doLogout()" title="Cerrar sesión">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-      </button>
-    </div>
-  </aside>
-
-  <main class="main">
-    <header class="top-bar">
-      <div style="flex:1">
-        <div class="top-date">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span id="top-date-str"></span>
+      <nav class="s-nav">
+        <div class="s-section-lbl">Principal</div>
+        <div class="s-item active" id="nav-inicio" onclick="showPage('inicio')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Inicio
         </div>
-        <div class="top-greeting" id="top-greeting"></div>
+        <div class="s-item" id="nav-calendario" onclick="showPage('calendario')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Calendario
+        </div>
+        <div class="s-item" id="nav-tareas" onclick="showPage('tareas')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 11 12 14 22 4"/>
+            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+          </svg>
+          Mis Tareas
+          <span class="s-item-badge" id="badge-tareas">0</span>
+        </div>
+        <div class="s-item" id="nav-crear" onclick="openModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Crear Tarea
+        </div>
+        <div class="s-section-lbl" style="margin-top:14px">Sistema</div>
+        <div class="s-item" id="nav-config" onclick="showPage('config')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M22 12h-2M2 12h2"/>
+          </svg>
+          Configuración
+        </div>
+      </nav>
+      <div class="s-user">
+        <div class="s-user-av" id="sidebar-av"></div>
+        <div class="s-user-info">
+          <div class="s-user-name" id="sidebar-name"></div>
+          <div class="s-user-email" id="sidebar-email"></div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()" title="Cerrar sesión">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
       </div>
-      <button class="quick-btn" onclick="openModal()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Nueva tarea
-      </button>
-    </header>
+    </aside>
 
-    <div id="page-inicio" class="content" style="display:block"></div>
-    <div id="page-tareas" style="display:none;flex:1;overflow:hidden;flex-direction:column"></div>
-    <div id="page-calendario" style="display:none;flex:1;overflow:hidden;flex-direction:column"></div>
-    <div id="page-config" class="content" style="display:none"></div>
-  </main>
-</div>
+    <main class="main">
+      <header class="top-bar">
+        <div style="flex:1">
+          <div class="top-date">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span id="top-date-str"></span>
+          </div>
+          <div class="top-greeting" id="top-greeting"></div>
+        </div>
+        <button class="quick-btn" onclick="openModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Nueva tarea
+        </button>
+      </header>
+      <div id="page-inicio" class="content" style="display:block"></div>
+      <div id="page-tareas" style="display:none;flex:1;overflow:hidden;flex-direction:column"></div>
+      <div id="page-calendario" style="display:none;flex:1;overflow:hidden;flex-direction:column"></div>
+      <div id="page-config" class="content" style="display:none"></div>
+    </main>
+  </div>
 </div>
 
-<!-- MODAL -->
+<!-- MODAL TAREA -->
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <div class="modal-hd">
@@ -362,28 +172,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh
     </div>
     <div class="modal-body">
       <div class="fg">
-        <label class="flabel">Título de la tarea *</label>
-        <input class="finput" id="f-title" placeholder="Ej. Reunión de equipo, Lanzamiento de campaña..."/>
+        <label class="flabel">Título *</label>
+        <input class="finput" id="f-title" placeholder="Ej. Reunión de equipo..."/>
       </div>
       <div class="frow">
-        <div class="fg">
-          <label class="flabel">Fecha de inicio</label>
-          <input class="finput" type="date" id="f-date"/>
-        </div>
-        <div class="fg">
-          <label class="flabel">Fecha de fin</label>
-          <input class="finput" type="date" id="f-date-end"/>
-        </div>
+        <div class="fg"><label class="flabel">Fecha inicio</label><input class="finput" type="date" id="f-date"/></div>
+        <div class="fg"><label class="flabel">Fecha fin</label><input class="finput" type="date" id="f-date-end"/></div>
       </div>
       <div class="frow">
-        <div class="fg">
-          <label class="flabel">Hora de inicio</label>
-          <input class="finput" type="time" id="f-time" value="09:00"/>
-        </div>
-        <div class="fg">
-          <label class="flabel">Hora de fin</label>
-          <input class="finput" type="time" id="f-time-end" value="10:00"/>
-        </div>
+        <div class="fg"><label class="flabel">Hora inicio</label><input class="finput" type="time" id="f-time" value="09:00"/></div>
+        <div class="fg"><label class="flabel">Hora fin</label><input class="finput" type="time" id="f-time-end" value="10:00"/></div>
       </div>
       <div class="fg">
         <label class="flabel">Prioridad</label>
@@ -406,636 +204,75 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh
         <div class="fg">
           <label class="flabel">Recordatorio</label>
           <select class="fselect" id="f-reminder">
-            <option value="5">5 minutos antes</option>
-            <option value="15">15 minutos antes</option>
-            <option value="30">30 minutos antes</option>
+            <option value="5">5 min antes</option>
+            <option value="15" selected>15 min antes</option>
+            <option value="30">30 min antes</option>
             <option value="60">1 hora antes</option>
             <option value="1440">1 día antes</option>
           </select>
         </div>
         <div class="fg">
-          <label class="flabel">Sonido de alarma</label>
-          <select class="fselect" id="f-alarm">
-            <option value="campana">💎 Campana Cristal</option>
-            <option value="retro">🎃 Alarma Retro</option>
-            <option value="eco">💚 Eco Digital</option>
-            <option value="arpa">🎵 Arpa Zen</option>
-            <option value="logro">🎉 Logro Triunfal</option>
-            <option value="alerta">⚠️ Alerta Clásica</option>
-          </select>
+          <label class="flabel">WhatsApp 🇵🇪</label>
+          <div style="display:flex;gap:5px;align-items:center">
+            <input class="finput" style="flex:1" id="f-wa-phone" placeholder="+51 9XXXXXXXX" maxlength="13"/>
+            <button class="wa-btn" style="padding:8px 9px;flex-shrink:0" onclick="sendWAFromModal()">
+              <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:#fff">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/>
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 1.982.58 3.83 1.58 5.385L2 22l4.742-1.546A9.955 9.955 0 0012 22c5.523 0 10-4.478 10-10S17.523 2 12 2zm0 18.182a8.155 8.155 0 01-4.162-1.138l-.299-.177-3.09 1.007 1.032-3.003-.195-.31A8.148 8.148 0 013.818 12c0-4.51 3.671-8.182 8.182-8.182s8.182 3.672 8.182 8.182c0 4.51-3.671 8.182-8.182 8.182z"/>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
       <div class="fg">
-        <label class="flabel">Asignar miembros del equipo</label>
+        <label class="flabel">🎵 Ringtone</label>
+        <div class="ringtone-grid" id="ringtone-grid"></div>
+      </div>
+      <div class="fg">
+        <label class="flabel">Asignar miembros</label>
         <div class="members-container">
           <div class="members-search">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input placeholder="Buscar miembro..." id="member-search" oninput="filterMembers()"/>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8b949e" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input placeholder="Buscar..." id="member-search" oninput="filterMembers()"/>
           </div>
           <div class="members-list" id="members-list"></div>
         </div>
         <div class="selected-members" id="selected-members"></div>
       </div>
       <div class="fg">
-        <label class="flabel">Enlace adjunto (Drive, Zoom, Meet…)</label>
-        <input class="finput" id="f-link" placeholder="Ej. drive.google.com/..."/>
+        <label class="flabel">Enlace adjunto</label>
+        <input class="finput" id="f-link" placeholder="drive.google.com/..."/>
       </div>
       <div class="fg">
-        <label class="flabel">Notas adicionales</label>
-        <textarea class="ftextarea" id="f-desc" placeholder="Agrega detalles o contexto para la tarea..."></textarea>
+        <label class="flabel">Notas</label>
+        <textarea class="ftextarea" id="f-desc" placeholder="Detalles adicionales..."></textarea>
       </div>
     </div>
     <div class="modal-ft">
       <button class="btn-cancel" onclick="closeModal()">✕ Cancelar</button>
       <button class="btn-del" id="btn-del" style="display:none" onclick="deleteTask()">🗑 Eliminar</button>
       <button class="btn-save" onclick="saveTask()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-        Guardar tarea
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Guardar
       </button>
     </div>
   </div>
 </div>
 
+<!-- MODAL WA -->
+<div class="overlay" id="wa-overlay" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal" style="max-width:440px">
+    <div id="wa-modal-content"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
-<script>
-// ══ USERS ══
-const USERS = [
-  {id:1,name:'Carlos García',email:'carlos@taskflow.com',pass:'1234',color:'#2563EB',role:'Manager'},
-  {id:2,name:'Ana Martínez',email:'ana@taskflow.com',pass:'1234',color:'#7C3AED',role:'Diseñadora'},
-  {id:3,name:'Luis Torres',email:'luis@taskflow.com',pass:'1234',color:'#16A34A',role:'Desarrollador'},
-  {id:4,name:'María López',email:'maria@taskflow.com',pass:'1234',color:'#D97706',role:'Marketing'},
-  {id:5,name:'Diego Ramos',email:'diego@taskflow.com',pass:'1234',color:'#DC2626',role:'DevOps'},
-];
-function initials(n){return n.split(' ').slice(0,2).map(x=>x[0]).join('');}
-
-// Build demo list
-document.getElementById('demo-users-list').innerHTML = USERS.map(u=>`
-  <div class="demo-user-row" onclick="quickLogin(${u.id})">
-    <div class="demo-av" style="background:${u.color}">${initials(u.name)}</div>
-    <div>
-      <div class="demo-uname">${u.name}</div>
-      <div class="demo-uemail">${u.email} · pass: 1234</div>
-    </div>
-  </div>`).join('');
-
-// ══ AUTH ══
-let currentUser = null;
-function doLogin(){
-  const email = document.getElementById('login-email').value.trim();
-  const pass = document.getElementById('login-pass').value;
-  const user = USERS.find(u=>u.email===email&&u.pass===pass);
-  if(!user){document.getElementById('login-err').style.display='block';return;}
-  document.getElementById('login-err').style.display='none';
-  loginAs(user);
-}
-function quickLogin(id){loginAs(USERS.find(u=>u.id===id));}
-function loginAs(user){
-  currentUser=user;
-  document.getElementById('login-screen').style.display='none';
-  document.getElementById('app-screen').style.display='block';
-  document.getElementById('sidebar-av').style.background=user.color;
-  document.getElementById('sidebar-av').textContent=initials(user.name);
-  document.getElementById('sidebar-name').textContent=user.name;
-  document.getElementById('sidebar-email').textContent=user.email;
-  loadDB();
-  updateStreak();
-  updateGreeting();
-  showPage('inicio');
-}
-function doLogout(){
-  currentUser=null;
-  document.getElementById('app-screen').style.display='none';
-  document.getElementById('login-screen').style.display='flex';
-  document.getElementById('login-email').value='';
-  document.getElementById('login-pass').value='';
-}
-
-// ══ STREAK ══
-function updateStreak(){
-  const today=fmtDate(new Date());
-  const lastDay=localStorage.getItem('tf_streak_day')||'';
-  let streak=parseInt(localStorage.getItem('tf_streak')||'0');
-  const yesterday=fmtDate(new Date(Date.now()-86400000));
-  if(lastDay===today){/* already updated today */}
-  else if(lastDay===yesterday){streak++;}
-  else{streak=1;}
-  localStorage.setItem('tf_streak',streak);
-  localStorage.setItem('tf_streak_day',today);
-}
-function getStreak(){return parseInt(localStorage.getItem('tf_streak')||'1');}
-
-// ══ DB ══
-const DB_KEY='taskflow_v5';
-let tasks=[];
-function loadDB(){
-  try{tasks=JSON.parse(localStorage.getItem(DB_KEY))||[];}catch{tasks=[];}
-  if(!tasks.length)tasks=seedTasks();
-}
-function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(tasks));}
-function seedTasks(){
-  const today=fmtDate(new Date());
-  const tom=fmtDate(new Date(Date.now()+86400000));
-  const day3=fmtDate(new Date(Date.now()+3*86400000));
-  const data=[
-    {id:1,title:'Reunión de equipo',date:today,dateEnd:today,time:'09:00',timeEnd:'10:00',prio:'urgente',repeat:'no',reminder:'15',alarm:'campana',members:[1,2,3],link:'',desc:'Revisión de avances semanales',done:false},
-    {id:2,title:'Almuerzo con cliente',date:today,dateEnd:today,time:'13:00',timeEnd:'14:30',prio:'medio',repeat:'no',reminder:'30',alarm:'arpa',members:[1,4],link:'',desc:'Restaurante Central',done:false},
-    {id:3,title:'Review de diseño',date:tom,dateEnd:tom,time:'11:00',timeEnd:'12:00',prio:'bajo',repeat:'no',reminder:'5',alarm:'eco',members:[2,3],link:'meet.google.com/abc-xyz',desc:'Presentación de mockups',done:false},
-    {id:4,title:'Gym',date:tom,dateEnd:tom,time:'07:00',timeEnd:'08:30',prio:'bajo',repeat:'diario',reminder:'60',alarm:'logro',members:[1],link:'',desc:'',done:false},
-    {id:5,title:'Deadline proyecto Alpha',date:day3,dateEnd:day3,time:'18:00',timeEnd:'18:00',prio:'urgente',repeat:'no',reminder:'1440',alarm:'alerta',members:[1,2,3,4,5],link:'drive.google.com/xyz',desc:'Entrega final al cliente',done:false},
-  ];
-  localStorage.setItem(DB_KEY,JSON.stringify(data));
-  return data;
-}
-
-// ══ UTILS ══
-const $=id=>document.getElementById(id);
-function fmtDate(d){return d.toISOString().slice(0,10);}
-function pad(n){return String(n).padStart(2,'0');}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
-const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const DAYS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-const PRIO_COLORS={urgente:'#DC2626',medio:'#D97706',bajo:'#16A34A'};
-
-function updateGreeting(){
-  const h=new Date().getHours();
-  const g=h<12?'Buenos Días':h<18?'Buenas Tardes':'Buenas Noches';
-  $('top-greeting').textContent=`${g}, ${currentUser.name.split(' ')[0]} 👋`;
-  const d=new Date();
-  $('top-date-str').textContent=DAYS[d.getDay()]+', '+d.getDate()+' de '+MONTHS[d.getMonth()]+' de '+d.getFullYear();
-}
-
-function updateBadge(){
-  const pend=tasks.filter(t=>!t.done&&t.date>=fmtDate(new Date())).length;
-  $('badge-tareas').textContent=pend;
-}
-
-// ══ PAGES ══
-function showPage(name){
-  ['inicio','tareas','calendario','config'].forEach(p=>{
-    const el=$('page-'+p);
-    if(el) el.style.display='none';
-  });
-  ['inicio','calendario','tareas','crear','config'].forEach(n=>{
-    const el=$('nav-'+n);
-    if(el) el.classList.remove('active');
-  });
-  const navEl=$('nav-'+name);
-  if(navEl) navEl.classList.add('active');
-  const page=$('page-'+name);
-  if(!page) return;
-  if(name==='tareas'||name==='calendario'){
-    page.style.cssText='display:flex;flex:1;overflow:hidden;flex-direction:column';
-  } else {
-    page.style.cssText='display:block';
-  }
-  updateBadge();
-  if(name==='inicio') renderInicio();
-  if(name==='tareas') renderTareas();
-  if(name==='calendario') renderCalendario();
-  if(name==='config') renderConfig();
-}
-
-// ══ INICIO ══
-function renderInicio(){
-  const today=fmtDate(new Date());
-  const todayTasks=tasks.filter(t=>t.date===today);
-  const done=todayTasks.filter(t=>t.done).length;
-  const pct=todayTasks.length?Math.round(done/todayTasks.length*100):0;
-  const pending=todayTasks.filter(t=>!t.done).length;
-  const urgent=tasks.filter(t=>!t.done&&t.prio==='urgente').length;
-  const streak=getStreak();
-  const upTasks=tasks.filter(t=>t.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
-
-  let aiMsg;
-  if(pct===100&&todayTasks.length>0) aiMsg='🏆 ¡Día perfecto! Completaste el 100% de tus objetivos de hoy. ¡Productividad máxima!';
-  else if(urgent>0) aiMsg=`⚡ Tienes ${urgent} tarea${urgent>1?'s':''} urgente${urgent>1?'s':''} pendiente${urgent>1?'s':''}. ¡Prioriza lo más crítico!`;
-  else if(pending>0) aiMsg=`📋 Tienes ${pending} tarea${pending>1?'s':''} pendiente${pending>1?'s':''} para hoy. ¡Tú puedes!`;
-  else aiMsg='📭 Sin tareas pendientes hoy. ¡Un buen momento para planificar!';
-
-  $('page-inicio').innerHTML=`
-  <div class="ai-banner">
-    <div class="ai-icon">✨</div>
-    <div class="ai-body">
-      <div class="ai-lbl">Sugerencia inteligente</div>
-      <div class="ai-msg">${aiMsg}</div>
-      <span class="ai-streak">🔥 Racha de enfoque: ${streak} día${streak!==1?'s':''} consecutivo${streak!==1?'s':''}</span>
-    </div>
-  </div>
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-val">${todayTasks.length}</div>
-      <div class="stat-lbl">Tareas Hoy</div>
-      <div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val stat-red">${urgent}</div>
-      <div class="stat-lbl">Urgentes</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val" style="color:var(--accent)">${pct}%</div>
-      <div class="stat-lbl">Progreso del Día</div>
-      <div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val stat-amber">${streak}</div>
-      <div class="stat-lbl">Racha de Enfoque</div>
-    </div>
-  </div>
-  <div class="bottom-grid">
-    <div class="panel">
-      <div class="panel-hd">
-        <div class="panel-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Agenda
-        </div>
-        <div class="panel-tabs">
-          <button class="ptab active" onclick="filterAgenda('todas',this)">Todas</button>
-          <button class="ptab" onclick="filterAgenda('pendientes',this)">Pendientes</button>
-          <button class="ptab" onclick="filterAgenda('completas',this)">Completas</button>
-        </div>
-      </div>
-      <div id="agenda-body">${renderAgendaItems(upTasks,'todas')}</div>
-    </div>
-    <div class="panel">
-      <div class="panel-hd">
-        <div class="panel-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          Equipo
-        </div>
-        <span style="font-size:11px;color:var(--muted);font-family:var(--mono)">${USERS.length} miembros</span>
-      </div>
-      <div style="padding:4px 0">
-        ${USERS.map(u=>{
-          const uT=tasks.filter(t=>t.members.includes(u.id)&&!t.done&&t.date>=today).length;
-          return `<div style="display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--border);transition:background .12s;cursor:default" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
-            <div style="width:32px;height:32px;border-radius:50%;background:${u.color};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">${initials(u.name)}</div>
-            <div style="flex:1">
-              <div style="font-size:13px;font-weight:600;color:var(--text)">${u.name}${u.id===currentUser.id?' <span style="font-size:9px;color:var(--accent);font-family:var(--mono)">(tú)</span>':''}</div>
-              <div style="font-size:11px;color:var(--muted);font-family:var(--mono)">${u.role}</div>
-            </div>
-            <div style="text-align:right;flex-shrink:0">
-              <div style="font-size:14px;font-family:var(--mono);color:${uT>0?'var(--accent)':'var(--muted2)'};font-weight:700">${uT}</div>
-              <div style="font-size:10px;color:var(--muted2);font-family:var(--mono)">tarea${uT!==1?'s':''}</div>
-            </div>
-          </div>`;
-        }).join('')}
-      </div>
-    </div>
-  </div>`;
-}
-
-function renderAgendaItems(list, filter){
-  let filtered=list;
-  if(filter==='pendientes') filtered=list.filter(t=>!t.done);
-  if(filter==='completas') filtered=list.filter(t=>t.done);
-  if(!filtered.length) return `<div class="agenda-empty"><div class="agenda-empty-icon">✅</div><div class="agenda-empty-msg">Sin tareas en esta sección</div><div class="agenda-empty-sub">Prueba otro filtro o crea una nueva tarea.</div></div>`;
-  return filtered.map(t=>{
-    const members=t.members.map(id=>USERS.find(u=>u.id===id)).filter(Boolean);
-    const pclass=t.prio==='urgente'?'badge-red':t.prio==='medio'?'badge-amber':'badge-green';
-    return `<div class="agenda-item" onclick="openModal(${t.id})">
-      <div class="agenda-check ${t.done?'done':''}" onclick="event.stopPropagation();toggleTask(${t.id})"></div>
-      <div class="agenda-info">
-        <div class="agenda-title ${t.done?'done-txt':''}">${t.title}</div>
-        <div class="agenda-meta">
-          <span class="agenda-badge ${pclass}">${t.prio}</span>
-          <span>${t.date}${t.time?' · '+t.time:''}</span>
-          ${t.repeat!=='no'?`<span style="color:var(--purple)">↺ ${t.repeat}</span>`:''}
-          ${t.link?`<a class="link-tag" href="https://${t.link.replace(/^https?:\/\//,'')}" target="_blank" onclick="event.stopPropagation()">🔗 Enlace</a>`:''}
-        </div>
-      </div>
-      <div class="agenda-members">${members.slice(0,4).map(u=>`<div class="agenda-av" style="background:${u.color}" title="${u.name}">${initials(u.name)}</div>`).join('')}${members.length>4?`<div class="agenda-av" style="background:var(--muted2)">+${members.length-4}</div>`:''}</div>
-    </div>`;
-  }).join('');
-}
-
-function filterAgenda(f, btn){
-  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  const today=fmtDate(new Date());
-  const upTasks=tasks.filter(t=>t.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
-  $('agenda-body').innerHTML=renderAgendaItems(upTasks,f);
-}
-
-function toggleTask(id){
-  const t=tasks.find(t=>t.id===id);
-  if(t){t.done=!t.done;saveDB();updateBadge();renderInicio();}
-}
-
-// ══ TAREAS ══
-let taskFilter='todas', taskSearch='';
-function renderTareas(){
-  $('page-tareas').innerHTML=`
-  <div class="tasks-toolbar">
-    <div class="tasks-search">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input placeholder="Buscar tarea..." id="task-search-input" oninput="taskSearch=this.value;renderTaskList()" value="${taskSearch}"/>
-    </div>
-    <button class="filter-btn ${taskFilter==='todas'?'active':''}" onclick="setTaskFilter('todas',this)">Todas</button>
-    <button class="filter-btn ${taskFilter==='pendientes'?'active':''}" onclick="setTaskFilter('pendientes',this)">Pendientes</button>
-    <button class="filter-btn ${taskFilter==='urgentes'?'active':''}" onclick="setTaskFilter('urgentes',this)">🔴 Urgentes</button>
-    <button class="filter-btn ${taskFilter==='completas'?'active':''}" onclick="setTaskFilter('completas',this)">Completas</button>
-  </div>
-  <div class="tasks-body" id="task-list"></div>`;
-  renderTaskList();
-}
-function setTaskFilter(f,btn){
-  taskFilter=f;
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  renderTaskList();
-}
-function renderTaskList(){
-  const today=fmtDate(new Date());
-  const tom=fmtDate(new Date(Date.now()+86400000));
-  let list=tasks.filter(t=>{
-    if(taskSearch&&!t.title.toLowerCase().includes(taskSearch.toLowerCase())) return false;
-    if(taskFilter==='pendientes') return !t.done;
-    if(taskFilter==='urgentes') return !t.done&&t.prio==='urgente';
-    if(taskFilter==='completas') return t.done;
-    return true;
-  }).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
-  const tl=$('task-list');
-  if(!tl) return;
-  if(!list.length){tl.innerHTML=`<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-msg">Sin tareas</div><div class="empty-state-sub">Cambia el filtro o crea una nueva tarea</div></div>`;return;}
-  const groups={};
-  list.forEach(t=>{if(!groups[t.date])groups[t.date]=[];groups[t.date].push(t);});
-  tl.innerHTML=Object.entries(groups).map(([date,items])=>{
-    const d=new Date(date+'T12:00');
-    const label=date===today?'🗓 Hoy':date===tom?'📅 Mañana':DAYS[d.getDay()]+', '+d.getDate()+' de '+MONTHS[d.getMonth()];
-    return `<div>
-      <div class="task-group-hd"><span>${label}</span><span>${items.length} tarea${items.length!==1?'s':''}</span></div>
-      ${items.map(t=>{
-        const members=t.members.map(id=>USERS.find(u=>u.id===id)).filter(Boolean);
-        const pclass=t.prio==='urgente'?'badge-red':t.prio==='medio'?'badge-amber':'badge-green';
-        return `<div class="task-item" onclick="openModal(${t.id})">
-          <div class="task-check ${t.done?'done':''}" onclick="event.stopPropagation();toggleTaskList(${t.id})"></div>
-          <div class="task-body">
-            <div class="task-title ${t.done?'done':''}">${t.title}</div>
-            <div class="task-info">
-              <span class="agenda-badge ${pclass}">${t.prio}</span>
-              <span class="task-date"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${t.time}–${t.timeEnd}</span>
-              ${t.repeat!=='no'?`<span style="font-size:10px;color:var(--purple);font-family:var(--mono)">↺ ${t.repeat}</span>`:''}
-              ${t.link?`<a class="link-tag" href="https://${t.link.replace(/^https?:\/\//,'')}" target="_blank" onclick="event.stopPropagation()">🔗 Enlace</a>`:''}
-              <div class="task-members">${members.slice(0,5).map(u=>`<div class="agenda-av" style="background:${u.color};width:22px;height:22px" title="${u.name}">${initials(u.name)}</div>`).join('')}</div>
-            </div>
-          </div>
-        </div>`;
-      }).join('')}
-    </div>`;
-  }).join('');
-}
-function toggleTaskList(id){
-  const t=tasks.find(t=>t.id===id);
-  if(t){t.done=!t.done;saveDB();updateBadge();renderTaskList();}
-}
-
-// ══ CALENDARIO ══
-let calDate=new Date();
-function renderCalendario(){
-  $('page-calendario').innerHTML=`
-  <div class="cal-nav-bar">
-    <button class="cal-nav-btn" onclick="calNav(-1)">‹</button>
-    <button class="cal-nav-btn" onclick="calToday()" style="font-size:12px;font-weight:700;font-family:var(--mono)">Hoy</button>
-    <button class="cal-nav-btn" onclick="calNav(1)">›</button>
-    <span class="cal-month-lbl">${MONTHS[calDate.getMonth()]} ${calDate.getFullYear()}</span>
-    <span style="margin-left:auto;font-size:11px;color:var(--muted);font-family:var(--mono)">${tasks.filter(t=>t.date.startsWith(calDate.getFullYear()+'-'+pad(calDate.getMonth()+1))).length} tareas este mes</span>
-  </div>
-  <div class="cal-wrap">
-    <div class="month-hd">${DAYS.map(d=>`<div class="month-hd-cell">${d}</div>`).join('')}</div>
-    <div class="month-body" id="cal-body"></div>
-  </div>`;
-  renderCalBody();
-}
-function calNav(dir){calDate=new Date(calDate.getFullYear(),calDate.getMonth()+dir,1);renderCalendario();}
-function calToday(){calDate=new Date();renderCalendario();}
-function renderCalBody(){
-  const y=calDate.getFullYear(),m=calDate.getMonth();
-  const first=new Date(y,m,1).getDay();
-  const dim=new Date(y,m+1,0).getDate();
-  const prev=new Date(y,m,0).getDate();
-  const todayStr=fmtDate(new Date());
-  let html='';
-  for(let i=0;i<first;i++) html+=`<div class="m-cell other-month"><div class="m-day-num">${prev-first+1+i}</div></div>`;
-  for(let d=1;d<=dim;d++){
-    const ds=`${y}-${pad(m+1)}-${pad(d)}`;
-    const ev=tasks.filter(t=>t.date===ds).sort((a,b)=>a.time.localeCompare(b.time));
-    html+=`<div class="m-cell ${ds===todayStr?'today':''}" onclick="openModal(null,'${ds}')">
-      <div class="m-day-num">${d}</div>
-      ${ev.slice(0,3).map(t=>{const c=PRIO_COLORS[t.prio];return `<div class="m-ev" style="background:${c}22;color:${c}" onclick="event.stopPropagation();openModal(${t.id})" title="${t.title}">${t.done?'✓ ':''}${t.title}</div>`;}).join('')}
-      ${ev.length>3?`<div style="font-size:10px;color:var(--muted);font-family:var(--mono);padding:0 2px">+${ev.length-3} más</div>`:''}
-    </div>`;
-  }
-  const total=first+dim;
-  const rows=Math.ceil(total/7)*7;
-  for(let i=total,nd=1;i<rows;i++,nd++) html+=`<div class="m-cell other-month"><div class="m-day-num">${nd}</div></div>`;
-  $('cal-body').innerHTML=html;
-}
-
-// ══ CONFIG ══
-function renderConfig(){
-  $('page-config').innerHTML=`
-  <div style="max-width:580px">
-    <div style="font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.5px;margin-bottom:6px">Configuración</div>
-    <div style="font-size:14px;color:var(--muted);margin-bottom:28px">Personaliza tu experiencia en TaskFlow</div>
-    <div class="config-section">
-      <div class="config-section-title">Perfil de usuario</div>
-      <div style="display:flex;align-items:center;gap:16px;padding:12px 0">
-        <div style="width:56px;height:56px;border-radius:50%;background:${currentUser.color};display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;box-shadow:0 4px 12px ${currentUser.color}55">${initials(currentUser.name)}</div>
-        <div>
-          <div style="font-size:17px;font-weight:700;color:var(--text)">${currentUser.name}</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:2px">${currentUser.email}</div>
-          <span style="display:inline-flex;margin-top:6px;background:var(--accent-bg);color:var(--accent);padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600;font-family:var(--mono)">${currentUser.role}</span>
-        </div>
-      </div>
-    </div>
-    <div class="config-section">
-      <div class="config-section-title">Notificaciones</div>
-      <div class="config-row"><div><div class="config-lbl">Recordatorios de tareas</div><div class="config-sub">Recibe alertas antes de cada tarea programada</div></div><div class="sw on" onclick="this.classList.toggle('on')"></div></div>
-      <div class="config-row"><div><div class="config-lbl">Sonido de alarma</div><div class="config-sub">Reproducir sonido en recordatorios</div></div><div class="sw on" onclick="this.classList.toggle('on')"></div></div>
-      <div class="config-row"><div><div class="config-lbl">Notificaciones de equipo</div><div class="config-sub">Cuando un miembro completa una tarea compartida</div></div><div class="sw" onclick="this.classList.toggle('on')"></div></div>
-      <div class="config-row"><div><div class="config-lbl">Resumen diario</div><div class="config-sub">Recibe un resumen de tareas cada mañana</div></div><div class="sw on" onclick="this.classList.toggle('on')"></div></div>
-    </div>
-    <div class="config-section">
-      <div class="config-section-title">Preferencias</div>
-      <div class="config-row"><div><div class="config-lbl">Idioma</div></div><select class="fselect" style="width:160px"><option>Español</option><option>English</option><option>Português</option></select></div>
-      <div class="config-row"><div><div class="config-lbl">Inicio de semana</div></div><select class="fselect" style="width:160px"><option>Lunes</option><option>Domingo</option></select></div>
-      <div class="config-row"><div><div class="config-lbl">Formato de hora</div></div><select class="fselect" style="width:160px"><option>12 horas (AM/PM)</option><option>24 horas</option></select></div>
-    </div>
-    <div class="config-section">
-      <div class="config-section-title">Equipo (${USERS.length} miembros)</div>
-      ${USERS.map(u=>`<div class="config-row">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div style="width:36px;height:36px;border-radius:50%;background:${u.color};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">${initials(u.name)}</div>
-          <div><div class="config-lbl">${u.name}</div><div class="config-sub">${u.role} · ${u.email}</div></div>
-        </div>
-        ${u.id===currentUser.id
-          ?`<span style="font-size:11px;background:var(--accent-bg);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700;font-family:var(--mono)">Tú</span>`
-          :`<span style="font-size:11px;color:var(--muted2);font-family:var(--mono);display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block"></span>Activo</span>`}
-      </div>`).join('')}
-    </div>
-    <div style="display:flex;gap:12px">
-      <button onclick="if(confirm('¿Reiniciar todas las tareas demo?')){localStorage.removeItem('${DB_KEY}');loadDB();toast('✓ Datos reiniciados');showPage('inicio');}" style="padding:10px 20px;border:1.5px solid var(--border2);border-radius:9px;color:var(--muted);background:none;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer">🔄 Reiniciar datos demo</button>
-      <button onclick="doLogout()" style="padding:10px 22px;border:1.5px solid var(--red);border-radius:9px;color:var(--red);background:none;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer">Cerrar sesión</button>
-    </div>
-  </div>`;
-}
-
-// ══ MODAL ══
-let editingId=null, selectedPrio='medio', selectedRepeat='no', selectedMembers=[];
-
-function openModal(id, preDate){
-  editingId=null;
-  selectedMembers=currentUser?[currentUser.id]:[];
-  selectedPrio='medio';
-  selectedRepeat='no';
-  $('modal-title').textContent='Crear Nueva Tarea';
-  $('btn-del').style.display='none';
-  $('f-title').value='';
-  $('f-date').value=preDate||fmtDate(new Date());
-  $('f-date-end').value=preDate||fmtDate(new Date());
-  $('f-time').value='09:00';
-  $('f-time-end').value='10:00';
-  $('f-link').value='';
-  $('f-desc').value='';
-  $('f-reminder').value='5';
-  $('f-alarm').value='campana';
-
-  if(typeof id==='number'){
-    const t=tasks.find(t=>t.id===id);
-    if(!t) return;
-    editingId=t.id;
-    $('modal-title').textContent='Editar Tarea';
-    $('btn-del').style.display='block';
-    $('f-title').value=t.title;
-    $('f-date').value=t.date;
-    $('f-date-end').value=t.dateEnd||t.date;
-    $('f-time').value=t.time||'09:00';
-    $('f-time-end').value=t.timeEnd||'10:00';
-    $('f-link').value=t.link||'';
-    $('f-desc').value=t.desc||'';
-    $('f-reminder').value=t.reminder||'5';
-    $('f-alarm').value=t.alarm||'campana';
-    selectedPrio=t.prio||'medio';
-    selectedRepeat=t.repeat||'no';
-    selectedMembers=[...(t.members||[])];
-  }
-
-  setPrio(selectedPrio);
-  setRepeatVal(selectedRepeat);
-  buildMembersList();
-  buildSelectedMembers();
-  $('overlay').classList.add('show');
-  setTimeout(()=>$('f-title').focus(),80);
-}
-
-function closeModal(){$('overlay').classList.remove('show');editingId=null;}
-
-function setPrio(p){
-  selectedPrio=p;
-  ['urgente','medio','bajo'].forEach(x=>{
-    const b=$('prio-'+x);
-    b.className='prio-btn'+(x===p?' sel-'+p:'');
-  });
-}
-
-function setRepeat(btn, val){
-  selectedRepeat=val;
-  document.querySelectorAll('.rep-btn').forEach(b=>b.classList.remove('sel'));
-  btn.classList.add('sel');
-}
-
-function setRepeatVal(val){
-  selectedRepeat=val;
-  document.querySelectorAll('.rep-btn').forEach(b=>{
-    b.classList.remove('sel');
-    if(b.getAttribute('onclick').includes("'"+val+"'")) b.classList.add('sel');
-  });
-}
-
-function buildMembersList(){$('member-search').value='';filterMembers();}
-
-function filterMembers(){
-  const q=($('member-search').value||'').toLowerCase();
-  $('members-list').innerHTML=USERS.filter(u=>u.name.toLowerCase().includes(q)||u.role.toLowerCase().includes(q)).map(u=>{
-    const sel=selectedMembers.includes(u.id);
-    return `<div class="member-opt ${sel?'selected':''}" onclick="toggleMember(${u.id})">
-      <div class="member-av" style="background:${u.color}">${initials(u.name)}</div>
-      <div style="flex:1"><div class="member-name">${u.name}</div><div class="member-role">${u.role}</div></div>
-      <div class="member-check"></div>
-    </div>`;
-  }).join('');
-}
-
-function toggleMember(id){
-  selectedMembers=selectedMembers.includes(id)?selectedMembers.filter(x=>x!==id):[...selectedMembers,id];
-  filterMembers();
-  buildSelectedMembers();
-}
-
-function buildSelectedMembers(){
-  $('selected-members').innerHTML=USERS.filter(u=>selectedMembers.includes(u.id)).map(u=>`
-    <div class="sel-member-chip" style="background:${u.color}" onclick="toggleMember(${u.id})" title="Quitar ${u.name}">
-      <div class="chip-av">${initials(u.name)}</div>
-      ${u.name.split(' ')[0]} ✕
-    </div>`).join('');
-}
-
-function saveTask(){
-  const title=$('f-title').value.trim();
-  if(!title){
-    $('f-title').focus();
-    $('f-title').style.borderColor='var(--red)';
-    setTimeout(()=>$('f-title').style.borderColor='',1500);
-    return;
-  }
-  const dateVal=$('f-date').value;
-  if(!dateVal){toast('⚠️ Selecciona una fecha');return;}
-  const t={
-    id:editingId||Date.now(),
-    title, date:dateVal,
-    dateEnd:$('f-date-end').value||dateVal,
-    time:$('f-time').value||'09:00',
-    timeEnd:$('f-time-end').value||'10:00',
-    prio:selectedPrio, repeat:selectedRepeat,
-    reminder:$('f-reminder').value,
-    alarm:$('f-alarm').value,
-    members:[...selectedMembers],
-    link:$('f-link').value.trim(),
-    desc:$('f-desc').value.trim(),
-    done:false
-  };
-  if(editingId){
-    const ex=tasks.find(x=>x.id===editingId);
-    if(ex) t.done=ex.done;
-    tasks=tasks.map(x=>x.id===editingId?t:x);
-    toast('✓ Tarea actualizada');
-  } else {
-    tasks.unshift(t);
-    toast('✓ Tarea creada');
-  }
-  saveDB();
-  closeModal();
-  updateBadge();
-  const ap=document.querySelector('.s-item.active')?.id?.replace('nav-','');
-  showPage(ap&&ap!=='crear'?ap:'inicio');
-}
-
-function deleteTask(){
-  if(!editingId) return;
-  if(!confirm('¿Eliminar esta tarea? Esta acción no se puede deshacer.')) return;
-  tasks=tasks.filter(t=>t.id!==editingId);
-  saveDB();updateBadge();closeModal();
-  toast('🗑 Tarea eliminada');
-  const ap=document.querySelector('.s-item.active')?.id?.replace('nav-','');
-  showPage(ap&&ap!=='crear'?ap:'inicio');
-}
-
-// ══ KEYBOARD ══
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape') closeModal();
-  if(e.key==='n'&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)&&!$('overlay').classList.contains('show')) openModal();
-});
-</script>
+<script src="app.js"></script>
 </body>
 </html>
